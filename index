@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>转正述职报告 | 海外增长与素材运营</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* 演讲解说全屏单屏切换模式 */
+    body.ppt-mode {
+      overflow: hidden;
+    }
+    body.ppt-mode #main-header,
+    body.ppt-mode #edit-banner {
+      display: none !important;
+    }
+    body.ppt-mode .slide-sec {
+      display: none !important;
+      height: 100vh;
+      overflow-y: auto;
+      padding-top: 2.5rem;
+      padding-bottom: 4.5rem;
+    }
+    body.ppt-mode .slide-sec.active-slide {
+      display: flex !important;
+      animation: slideEnterPPT 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* PPT 风格元素渐入动效 */
+    @keyframes slideEnterPPT {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes itemPopUp {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ppt-anim {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ppt-anim.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.ppt-mode .slide-sec.active-slide .ppt-anim {
+      animation: itemPopUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    body.ppt-mode .slide-sec.active-slide .ppt-delay-1 { animation-delay: 0.06s; }
+    body.ppt-mode .slide-sec.active-slide .ppt-delay-2 { animation-delay: 0.14s; }
+    body.ppt-mode .slide-sec.active-slide .ppt-delay-3 { animation-delay: 0.22s; }
+
+    /* 编辑模式高亮样式 */
+    body.edit-mode [data-editable] {
+      outline: 1.5px dashed #93C5FD;
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+    }
+    body.edit-mode [data-editable]:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+      outline-color: #2563EB;
+    }
+    body.edit-mode [data-editable]:focus {
+      outline: 2px solid #2563EB;
+      background-color: #EFF6FF;
+    }
+
+    /* 编辑模式下显示动态新增/删除控件 */
+    .edit-only-control {
+      display: none;
+    }
+    body.edit-mode .edit-only-control {
+      display: inline-flex;
+    }
+
+    /* 卡片悬浮微动效 */
+    .clean-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .clean-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ===================================================================== -->
+  <!-- 顶部极简控制栏（导航 + 全局细粒度编辑 + 导出 + 演讲解说切换） -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 h-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-2">
+      <!-- 左侧标题标识 -->
+      <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="goToSlide(0)">
+        <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-xs shadow-xs">
+          CW
+        </div>
+        <span data-editable="nav_brand" class="font-bold text-slate-900 text-sm tracking-tight hidden sm:inline">转正述职汇报</span>
+      </div>
+
+      <!-- 中间 7 屏快速导航胶囊 -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="nav-pills">
+        <button data-idx="0" class="nav-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-600 shadow-sm transition cursor-pointer">00 封面</button>
+        <button data-idx="1" class="nav-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">01 核心定调</button>
+        <button data-idx="2" class="nav-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">02 成长阶梯</button>
+        <button data-idx="3" class="nav-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">03 数据看板</button>
+        <button data-idx="4" class="nav-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">04 自研系统</button>
+        <button data-idx="5" class="nav-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">05 SOP与库</button>
+        <button data-idx="6" class="nav-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">06 复盘OKR</button>
+      </nav>
+
+      <!-- 右侧工具箱：编辑模式 + 导出 + 重置 + 演讲全屏 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-edit-mode" title="开启后可直接点击页面任意文字进行编辑、新增或删除条目并自动保存" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition cursor-pointer">
+          <i class="fa-solid fa-pen-to-square text-blue-600"></i>
+          <span id="edit-btn-text">编辑模式</span>
+        </button>
+
+        <button id="btn-export-html" title="将当前修改后的完整网页导出为独立 HTML 文件" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition cursor-pointer">
+          <i class="fa-solid fa-download text-emerald-600"></i>
+          <span>导出网页</span>
+        </button>
+
+        <button id="btn-reset-data" title="恢复为初始默认内容" class="hidden md:flex items-center justify-center w-8 h-8 rounded-lg text-xs border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-500 transition cursor-pointer">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+
+        <!-- 演讲模式翻页控制器 -->
+        <div id="ppt-pager" class="hidden items-center gap-1 bg-slate-100 border border-slate-200 rounded-lg px-1.5 py-1">
+          <button id="btn-prev" class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-white hover:text-blue-600 cursor-pointer">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <span id="page-indicator" class="text-xs font-mono font-bold px-1.5 text-slate-800">1/7</span>
+          <button id="btn-next" class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-white hover:text-blue-600 cursor-pointer">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+
+        <button id="btn-ppt-mode" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-desktop"></i>
+          <span id="ppt-btn-text">演讲模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 演讲模式专属悬浮退出/翻页条（顶部导航隐藏后保持可用） -->
+  <div id="ppt-floating-bar" class="hidden fixed bottom-4 right-5 z-50 items-center gap-1.5 bg-slate-900/90 backdrop-blur-md text-white px-2.5 py-1.5 rounded-2xl shadow-xl border border-white/15">
+    <button id="ppt-float-prev" title="上一页" class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center text-xs cursor-pointer transition">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <span id="ppt-float-indicator" class="text-xs font-mono font-bold px-2">1/7</span>
+    <button id="ppt-float-next" title="下一页" class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center text-xs cursor-pointer transition">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <span class="w-px h-4 bg-white/20 mx-0.5"></span>
+    <button id="ppt-float-exit" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer transition">
+      退出演讲
+    </button>
+  </div>
+
+  <!-- 编辑模式状态提示条 -->
+  <div id="edit-banner" class="hidden fixed top-14 left-0 right-0 z-30 bg-blue-600 text-white text-xs font-medium py-1.5 px-4 text-center shadow-sm">
+    <i class="fa-solid fa-sparkles mr-1.5"></i>
+    <span data-editable="edit_banner_text">全局细粒度编辑已开启：直接点击任意虚线框文字即可修改，点击各板块「+ 新增」可动态添加内容，所有改动将自动保存。</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 第 0 屏（PPT 首页）：纯净极简封面页 -->
+  <!-- ===================================================================== -->
+  <section id="slide-0" class="slide-sec active-slide min-h-screen pt-14 flex flex-col justify-center bg-white border-b border-slate-200/80 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 w-full py-12">
+      <div class="border-l-4 border-blue-600 pl-6 sm:pl-10">
+        <p data-editable="cover_kicker" class="text-xs sm:text-sm font-extrabold tracking-[0.2em] uppercase text-blue-600 mb-4">
+          PROBATION REVIEW · OVERSEAS GROWTH &amp; CREATIVE OPS
+        </p>
+        <h1 data-editable="cover_title" class="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.1] mb-5">
+          试用期转正述职报告
+        </h1>
+        <p data-editable="cover_subtitle" class="text-lg sm:text-2xl font-normal text-slate-500 max-w-2xl leading-relaxed mb-10">
+          海外社交产品素材规模化交付 · AI 提效工具与双 SOP 体系沉淀
+        </p>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600 mb-10">
+          <span data-editable="cover_meta_1">汇报人：Charli Wang</span>
+          <span class="text-slate-300">/</span>
+          <span data-editable="cover_meta_2">岗位：海外增长 / 素材运营</span>
+          <span class="text-slate-300">/</span>
+          <span data-editable="cover_meta_3">试用周期：2026.06.22 — 至今</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="goToSlide(1)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-sm transition cursor-pointer inline-flex items-center gap-2">
+            <span data-editable="cover_btn_start">进入述职内容</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+          <button onclick="document.getElementById('btn-ppt-mode').click()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition cursor-pointer inline-flex items-center gap-2">
+            <i class="fa-solid fa-desktop text-xs"></i>
+            <span data-editable="cover_btn_ppt">全屏演讲模式</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 第 1 屏：核心定调（三层价值跃迁 + 可增删 KPI 卡片） -->
+  <!-- ===================================================================== -->
+  <section id="slide-1" class="slide-sec min-h-screen pt-24 pb-16 flex flex-col justify-center bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-600 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span data-editable="s0_reporter">汇报人：Charli Wang</span>
+        <span class="text-slate-300">|</span>
+        <span data-editable="s0_role">岗位：海外增长 / 素材运营</span>
+        <span class="text-slate-300">|</span>
+        <span data-editable="s0_date">周期：2026.06.22 入职至今</span>
+      </div>
+
+      <div class="max-w-4xl mb-8">
+        <h2 data-editable="s0_title" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-2">
+          核心定位与三层能力跃迁
+        </h2>
+        <p data-editable="s0_subtitle" class="text-base sm:text-lg font-medium text-slate-500">
+          从多产品规模化素材交付，向 AI 提效工具自研与 KOL 标准化体系建设跃迁
+        </p>
+      </div>
+
+      <!-- 三层价值跃迁条 -->
+      <div class="clean-card rounded-2xl p-5 sm:p-6 mb-8">
+        <div class="flex items-center justify-between mb-3">
+          <span data-editable="s0_layers_label" class="text-xs font-bold uppercase tracking-wider text-slate-400">核心能力演进层次</span>
+          <button onclick="addDynamicItem('s0_layers_list', 'layer')" class="edit-only-control items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-plus"></i> 新增层级
+          </button>
+        </div>
+        <div id="s0_layers_list" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <button onclick="removeDynamicItem(this)" title="删除该项" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+            <div class="flex items-center justify-between mb-1 pr-6">
+              <span data-editable="s0_l1_tag" class="text-xs font-extrabold text-slate-500">01 · 执行层</span>
+              <i class="fa-solid fa-layer-group text-slate-400 text-sm"></i>
+            </div>
+            <div data-editable="s0_l1_title" class="text-base font-extrabold text-slate-900">多产品规模化交付</div>
+            <div data-editable="s0_l1_desc" class="text-xs text-slate-500 mt-0.5">4 款产品 / AR &amp; TR 市场覆盖</div>
+          </div>
+
+          <div class="dynamic-item relative bg-blue-50/60 border border-blue-200/80 rounded-xl p-4">
+            <button onclick="removeDynamicItem(this)" title="删除该项" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-blue-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+            <div class="flex items-center justify-between mb-1 pr-6">
+              <span data-editable="s0_l2_tag" class="text-xs font-extrabold text-blue-600">02 · 优化层</span>
+              <i class="fa-solid fa-wand-magic-sparkles text-blue-500 text-sm"></i>
+            </div>
+            <div data-editable="s0_l2_title" class="text-base font-extrabold text-slate-900">AI 二创与趋势适配</div>
+            <div data-editable="s0_l2_desc" class="text-xs text-slate-600 mt-0.5">数字人口播 / 智能参考降本</div>
+          </div>
+
+          <div class="dynamic-item relative bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+            <button onclick="removeDynamicItem(this)" title="删除该项" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-emerald-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+            <div class="flex items-center justify-between mb-1 pr-6">
+              <span data-editable="s0_l3_tag" class="text-xs font-extrabold text-emerald-700">03 · 建设层</span>
+              <i class="fa-solid fa-cubes text-emerald-600 text-sm"></i>
+            </div>
+            <div data-editable="s0_l3_title" class="text-base font-extrabold text-slate-900">自研系统与双 SOP 沉淀</div>
+            <div data-editable="s0_l3_desc" class="text-xs text-slate-600 mt-0.5">素材资产网站 + 标准化流程</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 个大数字 KPI 卡片 -->
+      <div class="flex items-center justify-between mb-3">
+        <span data-editable="s0_kpi_label" class="text-xs font-bold uppercase tracking-wider text-slate-400">核心成果指标</span>
+        <button onclick="addDynamicItem('s0_kpi_grid', 'kpi')" class="edit-only-control items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer">
+          <i class="fa-solid fa-plus"></i> 新增 KPI 卡片
+        </button>
+      </div>
+      <div id="s0_kpi_grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="dynamic-item relative clean-card rounded-2xl p-5 sm:p-6">
+          <button onclick="removeDynamicItem(this)" title="删除该指标" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center justify-between mb-3 pr-5">
+            <span data-editable="s0_kpi1_title" class="text-xs font-bold text-slate-400">个人加工素材总量</span>
+            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm"><i class="fa-solid fa-film"></i></span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span data-editable="s0_kpi1_num" class="text-3xl sm:text-4xl font-black text-blue-600 tracking-tight">2,150</span>
+            <span data-editable="s0_kpi1_unit" class="text-sm font-bold text-slate-500">条</span>
+          </div>
+          <p data-editable="s0_kpi1_sub" class="text-xs font-medium text-slate-500 mt-2">视频 1,730 条 · 图片 420 条</p>
+        </div>
+
+        <div class="dynamic-item relative clean-card rounded-2xl p-5 sm:p-6">
+          <button onclick="removeDynamicItem(this)" title="删除该指标" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center justify-between mb-3 pr-5">
+            <span data-editable="s0_kpi2_title" class="text-xs font-bold text-slate-400">覆盖核心产品矩阵</span>
+            <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm"><i class="fa-solid fa-mobile-screen"></i></span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span data-editable="s0_kpi2_num" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">4</span>
+            <span data-editable="s0_kpi2_unit" class="text-sm font-bold text-slate-500">款应用</span>
+          </div>
+          <p data-editable="s0_kpi2_sub" class="text-xs font-medium text-slate-500 mt-2">Higo / HaBi / Funup / Nivi</p>
+        </div>
+
+        <div class="dynamic-item relative clean-card rounded-2xl p-5 sm:p-6">
+          <button onclick="removeDynamicItem(this)" title="删除该指标" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center justify-between mb-3 pr-5">
+            <span data-editable="s0_kpi3_title" class="text-xs font-bold text-slate-400">Vibe Coding 自研工具</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm"><i class="fa-solid fa-laptop-code"></i></span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span data-editable="s0_kpi3_num" class="text-3xl sm:text-4xl font-black text-emerald-600 tracking-tight">1</span>
+            <span data-editable="s0_kpi3_unit" class="text-sm font-bold text-slate-500">套系统</span>
+          </div>
+          <p data-editable="s0_kpi3_sub" class="text-xs font-medium text-slate-500 mt-2">KOL 原始素材与二剪管理站</p>
+        </div>
+
+        <div class="dynamic-item relative clean-card rounded-2xl p-5 sm:p-6">
+          <button onclick="removeDynamicItem(this)" title="删除该指标" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center justify-between mb-3 pr-5">
+            <span data-editable="s0_kpi4_title" class="text-xs font-bold text-slate-400">标准化方法论沉淀</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-sm"><i class="fa-solid fa-book-bookmark"></i></span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span data-editable="s0_kpi4_num" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">3</span>
+            <span data-editable="s0_kpi4_unit" class="text-sm font-bold text-slate-500">套资产</span>
+          </div>
+          <p data-editable="s0_kpi4_sub" class="text-xs font-medium text-slate-500 mt-2">AI数字人SOP / KOL SOP / 竞品库</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 第 2 屏：三阶段成长阶梯（7月 → 8月 → 9-12月） -->
+  <!-- ===================================================================== -->
+  <section id="slide-2" class="slide-sec min-h-screen py-20 flex flex-col justify-center bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+        <div>
+          <span data-editable="s1_kicker" class="text-xs font-extrabold uppercase tracking-widest text-blue-600">02 · GROWTH ROADMAP</span>
+          <h2 data-editable="s1_title" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">试用期三阶段成长阶梯</h2>
+        </div>
+        <div data-editable="s1_flow_bar" class="text-xs font-bold text-slate-500 bg-slate-100 px-3.5 py-2 rounded-xl">
+          单点执行 <i class="fa-solid fa-arrow-right mx-1.5 text-blue-600"></i> 规模放量 <i class="fa-solid fa-arrow-right mx-1.5 text-emerald-600"></i> 体系与工具构建
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-end">
+        <!-- 阶段 1 -->
+        <div class="clean-card rounded-2xl p-6 sm:p-7 lg:min-h-[290px] flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span data-editable="s1_p1_tag" class="px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700 text-xs font-extrabold">阶段一 · 7月 Landing</span>
+              <span class="text-xl font-black text-slate-300">01</span>
+            </div>
+            <h3 data-editable="s1_p1_title" class="text-xl font-extrabold text-slate-900 mb-4">业务熟悉与链路跑通</h3>
+            <ul id="s1_p1_list" class="space-y-3 text-sm text-slate-600 font-medium">
+              <li class="dynamic-item flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-blue-600 mt-1 text-xs"></i>
+                  <span data-editable="s1_p1_b1">熟悉出海社交矩阵定位及 AR/TR 市场合规要求</span>
+                </div>
+                <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+              </li>
+              <li class="dynamic-item flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-blue-600 mt-1 text-xs"></i>
+                  <span data-editable="s1_p1_b2">跑通素材剪辑及二创标准，首批产出 <strong class="text-slate-900">150 条</strong>视频</span>
+                </div>
+                <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+              </li>
+            </ul>
+            <button onclick="addDynamicItem('s1_p1_list', 'bullet', 'blue')" class="edit-only-control mt-3 items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer">
+              <i class="fa-solid fa-plus-circle"></i> 新增阶段要点
+            </button>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-400">月度产出</span>
+            <span data-editable="s1_p1_stat" class="text-slate-900 bg-white px-2.5 py-1 rounded border border-slate-200">150 条（冷启动）</span>
+          </div>
+        </div>
+
+        <!-- 阶段 2 -->
+        <div class="clean-card rounded-2xl p-6 sm:p-7 lg:min-h-[350px] flex flex-col justify-between border-blue-200 bg-blue-50/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span data-editable="s1_p2_tag" class="px-2.5 py-1 rounded-md bg-blue-600 text-white text-xs font-extrabold">阶段二 · 8月 规模放量</span>
+              <span class="text-xl font-black text-blue-200">02</span>
+            </div>
+            <h3 data-editable="s1_p2_title" class="text-xl font-extrabold text-slate-900 mb-4">独立承接多产品需求</h3>
+            <ul id="s1_p2_list" class="space-y-3 text-sm text-slate-600 font-medium">
+              <li class="dynamic-item flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-blue-600 mt-1 text-xs"></i>
+                  <span data-editable="s1_p2_b1">全面承接 4 款产品需求，拓展视觉图片素材形式</span>
+                </div>
+                <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+              </li>
+              <li class="dynamic-item flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-blue-600 mt-1 text-xs"></i>
+                  <span data-editable="s1_p2_b2">单月产出跃升至 <strong class="text-blue-600">640 条（环比 +327%）</strong></span>
+                </div>
+                <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+              </li>
+            </ul>
+            <button onclick="addDynamicItem('s1_p2_list', 'bullet', 'blue')" class="edit-only-control mt-3 items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer">
+              <i class="fa-solid fa-plus-circle"></i> 新增阶段要点
+            </button>
+          </div>
+          <div class="mt-6 pt-4 border-t border-blue-100 flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-400">月度产出</span>
+            <span data-editable="s1_p2_stat" class="text-blue-700 bg-blue-50 px-2.5 py-1 rounded border border-blue-200">640 条（+327%）</span>
+          </div>
+        </div>
+
+        <!-- 阶段 3 -->
+        <div class="clean-card rounded-2xl p-6 sm:p-7 lg:min-h-[410px] flex flex-col justify-between border-emerald-200 bg-emerald-50/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span data-editable="s1_p3_tag" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-extrabold">阶段三 · 9-12月 体系与工具</span>
+              <span class="text-xl font-black text-emerald-200">03</span>
+            </div>
+            <h3 data-editable="s1_p3_title" class="text-xl font-extrabold text-slate-900 mb-4">流程标准化与工具自研</h3>
+            <ul id="s1_p3_list" class="space-y-3 text-sm text-slate-600 font-medium">
+              <li class="dynamic-item flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i>
+                  <span data-editable="s1_p3_b1">10月峰值产出 <strong class="text-slate-900">890 条</strong>，累计交付 <strong class="text-emerald-700">2,150 条</strong></span>
+                </div>
+                <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+              </li>
+              <li class="dynamic-item flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i>
+                  <span data-editable="s1_p3_b2">沉淀《AI 数字人 SOP》《KOL 推广 SOP》及竞品库</span>
+                </div>
+                <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+              </li>
+              <li class="dynamic-item flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i>
+                  <span data-editable="s1_p3_b3">Vibe Coding 开发《KOL 原始素材与二剪管理站》</span>
+                </div>
+                <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+              </li>
+            </ul>
+            <button onclick="addDynamicItem('s1_p3_list', 'bullet', 'emerald')" class="edit-only-control mt-3 items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 cursor-pointer">
+              <i class="fa-solid fa-plus-circle"></i> 新增阶段要点
+            </button>
+          </div>
+          <div class="mt-6 pt-4 border-t border-emerald-100 flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-400">累计成果</span>
+            <span data-editable="s1_p3_stat" class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">2,150 条 + 1 系统 + 3 资产</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 第 3 屏：数据看板全景（2×2 Chart.js 商业图表矩阵） -->
+  <!-- ===================================================================== -->
+  <section id="slide-3" class="slide-sec min-h-screen py-20 flex flex-col justify-center bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-3">
+        <div>
+          <span data-editable="s2_kicker" class="text-xs font-extrabold uppercase tracking-widest text-blue-600">03 · DATA DASHBOARD</span>
+          <h2 data-editable="s2_title" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">多产品与多市场产出数据全景</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600">
+          <i class="fa-solid fa-circle-info text-blue-600"></i>
+          <span data-editable="s2_note">统计口径（7月—11月9日）：仅含个人剪辑及二次加工产出，不含直接发布的采购原始素材</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="clean-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 data-editable="s2_c1_t" class="text-sm font-extrabold text-slate-900">① 试用期月度产能跃迁趋势</h3>
+              <p data-editable="s2_c1_d" class="text-xs text-slate-400">单月产出量（柱状）与累计增长曲线（折线）</p>
+            </div>
+            <span data-editable="s2_c1_b" class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-extrabold">累计 2,150 条</span>
+          </div>
+          <div class="relative h-52 w-full">
+            <canvas id="chartMonthlyTrend"></canvas>
+          </div>
+        </div>
+
+        <div class="clean-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 data-editable="s2_c2_t" class="text-sm font-extrabold text-slate-900">② 4 大核心产品线产出占比</h3>
+              <p data-editable="s2_c2_d" class="text-xs text-slate-400">Higo 主力支撑，多产品矩阵协同覆盖</p>
+            </div>
+            <span data-editable="s2_c2_b" class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-extrabold">Higo 占比 55.1%</span>
+          </div>
+          <div class="relative h-52 w-full">
+            <canvas id="chartProductDoughnut"></canvas>
+          </div>
+        </div>
+
+        <div class="clean-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 data-editable="s2_c3_t" class="text-sm font-extrabold text-slate-900">③ 素材形态结构分布（视频 vs 图片）</h3>
+              <p data-editable="s2_c3_d" class="text-xs text-slate-400">视频 1,730 条（80.5%）+ 图片 420 条（19.5%）</p>
+            </div>
+            <span data-editable="s2_c3_b" class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-extrabold">双形态协同</span>
+          </div>
+          <div class="relative h-52 w-full">
+            <canvas id="chartFormatStacked"></canvas>
+          </div>
+        </div>
+
+        <div class="clean-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 data-editable="s2_c4_t" class="text-sm font-extrabold text-slate-900">④ 海外重点区域市场覆盖分布</h3>
+              <p data-editable="s2_c4_d" class="text-xs text-slate-400">聚焦 AR（中东）核心盘与 TR（土耳其）增量盘</p>
+            </div>
+            <span data-editable="s2_c4_b" class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-extrabold">AR 87.7% / TR 12.3%</span>
+          </div>
+          <div class="relative h-52 w-full">
+            <canvas id="chartRegionBar"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 第 4 屏：自研资产管理系统成果 -->
+  <!-- ===================================================================== -->
+  <section id="slide-4" class="slide-sec min-h-screen py-20 flex flex-col justify-center bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <span data-editable="s3_kicker" class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">04 · ENGINEERING &amp; ASSET SYSTEM</span>
+          <h2 data-editable="s3_title" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">
+            自研成果：KOL 原始素材与二剪资产管理系统
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span data-editable="s3_badge">Vibe Coding 自研部署 · 持续迭代中</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 clean-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 data-editable="s3_sys_name" class="text-xl font-extrabold text-slate-900">解决多产品/多批次素材混乱痛点</h3>
+              <div class="flex items-center gap-2">
+                <button onclick="addDynamicItem('s3_feature_list', 'sys_feature')" class="edit-only-control items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold cursor-pointer">
+                  <i class="fa-solid fa-plus"></i> 新增系统模块
+                </button>
+                <i class="fa-solid fa-server text-blue-600 text-xl"></i>
+              </div>
+            </div>
+            <p data-editable="s3_sys_intro" class="text-sm text-slate-600 leading-relaxed mb-6">
+              针对海外采买素材量级大、二剪成片版本多、跨产品检索耗时的问题，利用 AI 编程独立搭建内部素材资产管理平台，实现从“网盘文件夹混乱堆放”到“结构化在线可视检索”的升级。
+            </p>
+
+            <div id="s3_feature_list" class="space-y-3.5">
+              <div class="dynamic-item relative p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5">
+                <button onclick="removeDynamicItem(this)" title="删除该模块" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                  <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <div class="flex-1 pr-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 data-editable="s3_f1_title" class="text-sm font-extrabold text-slate-900">1. KOL 原始素材归档与在线预览</h4>
+                    <span data-editable="s3_f1_tag" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[11px] font-bold">已落地</span>
+                  </div>
+                  <p data-editable="s3_f1_desc" class="text-xs text-slate-600 mt-1">按产品（Higo/HaBi/Funup/Nivi）、国家（AR/TR）及采买批次分类存储，支持在线快速看片筛选。</p>
+                </div>
+              </div>
+
+              <div class="dynamic-item relative p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5">
+                <button onclick="removeDynamicItem(this)" title="删除该模块" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                  <i class="fa-solid fa-scissors"></i>
+                </div>
+                <div class="flex-1 pr-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 data-editable="s3_f2_title" class="text-sm font-extrabold text-slate-900">2. 个人二剪辑成片与版本关联管理</h4>
+                    <span data-editable="s3_f2_tag" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[11px] font-bold">已落地</span>
+                  </div>
+                  <p data-editable="s3_f2_desc" class="text-xs text-slate-600 mt-1">记录每条二剪成片对应的原始母片、脚本标签与交付时间，大幅提升高转化素材二次复用效率。</p>
+                </div>
+              </div>
+
+              <div class="dynamic-item relative p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 flex items-start gap-3.5">
+                <button onclick="removeDynamicItem(this)" title="删除该模块" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-amber-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+                  <i class="fa-solid fa-file-contract"></i>
+                </div>
+                <div class="flex-1 pr-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 data-editable="s3_f3_title" class="text-sm font-extrabold text-slate-900">3. 采买批次 ↔ 中介合同自动关联（生成中介档案）</h4>
+                    <span data-editable="s3_f3_tag" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">迭代规划中</span>
+                  </div>
+                  <p data-editable="s3_f3_desc" class="text-xs text-slate-700 mt-1">后期将每批采买素材与对应海外中介信息、付款及合同条款一一绑定，自动沉淀结构化「中介合作档案」，赋能供应商评级与风控。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="clean-card rounded-2xl p-6 bg-gradient-to-br from-blue-600 to-indigo-700 text-white border-0 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-white/15 text-xs font-bold backdrop-blur-xs">
+                <i class="fa-solid fa-globe mr-1"></i>在线网站演示入口
+              </span>
+              <span class="text-xs text-blue-100 font-mono">Live Demo</span>
+            </div>
+            <h3 data-editable="s3_demo_title" class="text-lg font-black mb-1.5">述职现场直连演示系统</h3>
+            <p data-editable="s3_demo_desc" class="text-xs text-blue-100 mb-4">支持直接贴入你的部署链接，点击下方按钮在侧边抽屉全屏展示。</p>
+
+            <div class="mb-4">
+              <label class="block text-[11px] font-bold text-blue-200 mb-1">系统网址（可随时粘贴替换）：</label>
+              <input id="url-input-asset-sys" type="url" placeholder="https://your-kol-asset-manager.vercel.app" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/25 text-white placeholder-blue-200/70 text-xs font-mono focus:outline-none focus:bg-white/20 focus:border-white" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button onclick="openPreviewDrawer('asset-sys')" class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-blue-50 text-blue-700 font-extrabold text-xs shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-up-right-from-square"></i>
+                <span>打开抽屉在线预览</span>
+              </button>
+              <button onclick="openExternalUrl('asset-sys')" title="在浏览器新标签页中打开" class="py-2.5 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition cursor-pointer">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="clean-card rounded-2xl p-6 flex-1 flex flex-col justify-center">
+            <div data-editable="s3_flow_label" class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-3">系统数据资产闭环架构</div>
+            <!-- 纯视觉界面预览缩略图（无交互图片展示） -->
+            <div class="mb-4 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+              <img
+                src="https://placehold.co/760x320/EFF6FF/1E3A8A?text=KOL+Raw+%26+Recut+Asset+System+UI"
+                onerror="this.onerror=null;this.src='https://placehold.co/760x320/F1F5F9/334155?text=Asset+System+Preview';"
+                alt="KOL 原始素材与二剪资产管理系统界面预览"
+                class="w-full h-32 object-cover block pointer-events-none select-none"
+              />
+            </div>
+            <div class="space-y-2.5 text-xs font-bold">
+              <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5">
+                <span data-editable="s3_step1_l" class="text-slate-700"><i class="fa-solid fa-cloud-arrow-up text-blue-600 mr-2"></i>采买原始视频入库</span>
+                <span data-editable="s3_step1_r" class="text-slate-400">批次 / 国家打标</span>
+              </div>
+              <div class="text-center text-slate-300"><i class="fa-solid fa-arrow-down"></i></div>
+              <div class="flex items-center justify-between bg-blue-50/70 border border-blue-200 rounded-lg px-3.5 py-2.5">
+                <span data-editable="s3_step2_l" class="text-blue-900"><i class="fa-solid fa-wand-magic-sparkles text-blue-600 mr-2"></i>个人二剪 / AI 二创关联</span>
+                <span data-editable="s3_step2_r" class="text-blue-600">母片溯源复用</span>
+              </div>
+              <div class="text-center text-slate-300"><i class="fa-solid fa-arrow-down"></i></div>
+              <div class="flex items-center justify-between bg-emerald-50/70 border border-emerald-200 rounded-lg px-3.5 py-2.5">
+                <span data-editable="s3_step3_l" class="text-emerald-900"><i class="fa-solid fa-address-card text-emerald-600 mr-2"></i>绑定合同生成「中介档案」</span>
+                <span data-editable="s3_step3_r" class="text-emerald-600">后期规划落地</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 第 5 屏：SOP 与竞品爆款素材库沉淀 -->
+  <!-- ===================================================================== -->
+  <section id="slide-5" class="slide-sec min-h-screen py-20 flex flex-col justify-center bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+        <div>
+          <span data-editable="s4_kicker" class="text-xs font-extrabold uppercase tracking-widest text-blue-600">05 · STANDARDIZATION &amp; PLAYBOOKS</span>
+          <h2 data-editable="s4_title" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">
+            方法论与素材库沉淀（支持直连文档预览）
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="addDynamicItem('s4_assets_grid', 'asset_card')" class="edit-only-control items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-xs">
+            <i class="fa-solid fa-plus"></i> 新增资产卡片
+          </button>
+          <div data-editable="s4_tip" class="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3.5 py-2 rounded-xl">
+            <i class="fa-solid fa-link text-blue-600 mr-1.5"></i>每张卡片均可粘贴飞书文档/表格链接，述职时一键预览
+          </div>
+        </div>
+      </div>
+
+      <div id="s4_assets_grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- 资产卡片 1 -->
+        <div class="dynamic-item relative clean-card rounded-2xl p-6 flex flex-col justify-between">
+          <button onclick="removeDynamicItem(this)" title="删除该卡片" class="edit-only-control absolute top-3 right-3 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div>
+            <!-- 纯视觉预览图（无交互） -->
+            <div class="mb-4 rounded-xl overflow-hidden border border-slate-200/90 bg-blue-50/40">
+              <img
+                src="https://placehold.co/640x240/DBEAFE/1D4ED8?text=AI+Digital+Human+SOP+Visual"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x240/F1F5F9/334155?text=AI+SOP+Preview';"
+                alt="AI 数字人素材生产 SOP 预览图"
+                class="w-full h-28 object-cover block pointer-events-none select-none"
+              />
+            </div>
+            <div class="flex items-center justify-between mb-4 pr-6">
+              <span data-editable="s4_c1_tag" class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-extrabold">SOP 01 · AI 提效</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+            </div>
+            <h3 data-editable="s4_c1_title" class="text-lg font-extrabold text-slate-900 mb-2">《AI 数字人素材生产 SOP》</h3>
+            <p data-editable="s4_c1_desc" class="text-xs text-slate-500 mb-4 leading-relaxed">
+              沉淀三大标准化 AI 生产模块，大幅降低海外真人重新拍摄与制作成本。
+            </p>
+
+            <div id="s4_c1_modules" class="space-y-2 mb-3">
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2.5">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1.5 right-1.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c1_m1_t" class="text-xs font-extrabold text-slate-800 pr-4">① 网络素材人物二创（首帧模式）</div>
+                <div data-editable="s4_c1_m1_d" class="text-[11px] text-slate-500 mt-0.5">保留人物核心视觉特征生成口播视频</div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2.5">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1.5 right-1.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c1_m2_t" class="text-xs font-extrabold text-slate-800 pr-4">② 智能参考（成品视频模式）</div>
+                <div data-editable="s4_c1_m2_d" class="text-[11px] text-slate-500 mt-0.5">保留原运镜节奏，@替换人物与背景</div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2.5">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1.5 right-1.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c1_m3_t" class="text-xs font-extrabold text-slate-800 pr-4">③ 视频编辑预处理</div>
+                <div data-editable="s4_c1_m3_d" class="text-[11px] text-slate-500 mt-0.5">去除水印字幕还原纯净视频底片</div>
+              </div>
+            </div>
+            <button onclick="addDynamicItem('s4_c1_modules', 'sub_module')" class="edit-only-control mb-4 items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer">
+              <i class="fa-solid fa-plus-circle"></i> 新增 SOP 模块
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <input id="url-input-sop-ai" type="url" placeholder="粘贴飞书文档链接 (https://...feishu.cn/...)" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 mb-2.5 focus:outline-none focus:border-blue-500 focus:bg-white" />
+            <div class="flex items-center gap-2">
+              <button onclick="openPreviewDrawer('sop-ai')" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i>
+                <span>预览文档内容</span>
+              </button>
+              <button onclick="openExternalUrl('sop-ai')" title="新窗口打开" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 资产卡片 2 -->
+        <div class="dynamic-item relative clean-card rounded-2xl p-6 flex flex-col justify-between">
+          <button onclick="removeDynamicItem(this)" title="删除该卡片" class="edit-only-control absolute top-3 right-3 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div>
+            <!-- 纯视觉预览图（无交互） -->
+            <div class="mb-4 rounded-xl overflow-hidden border border-slate-200/90 bg-emerald-50/40">
+              <img
+                src="https://placehold.co/640x240/D1FAE5/047857?text=KOL+Workflow+SOP+Visual"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x240/F1F5F9/334155?text=KOL+SOP+Preview';"
+                alt="KOL 合作推广全流程 SOP 预览图"
+                class="w-full h-28 object-cover block pointer-events-none select-none"
+              />
+            </div>
+            <div class="flex items-center justify-between mb-4 pr-6">
+              <span data-editable="s4_c2_tag" class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-extrabold">SOP 02 · 流程闭环</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+            </div>
+            <h3 data-editable="s4_c2_title" class="text-lg font-extrabold text-slate-900 mb-2">《KOL 合作推广全流程 SOP》</h3>
+            <p data-editable="s4_c2_desc" class="text-xs text-slate-500 mb-4 leading-relaxed">
+              推动中东及土耳其达人合作从单次沟通向全链路标准化管理转变。
+            </p>
+
+            <div id="s4_c2_steps" class="grid grid-cols-2 gap-2 mb-3">
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1 right-1 text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c2_s1_t" class="text-[11px] font-extrabold text-emerald-700">01 资源筛选</div>
+                <div data-editable="s4_c2_s1_d" class="text-[11px] text-slate-500">粉丝与内容质量初筛</div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1 right-1 text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c2_s2_t" class="text-[11px] font-extrabold text-emerald-700">02 报价评估</div>
+                <div data-editable="s4_c2_s2_d" class="text-[11px] text-slate-500">成本核算与报价台账</div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1 right-1 text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c2_s3_t" class="text-[11px] font-extrabold text-emerald-700">03 需求确认</div>
+                <div data-editable="s4_c2_s3_d" class="text-[11px] text-slate-500">对齐产品与交付标准</div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1 right-1 text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c2_s4_t" class="text-[11px] font-extrabold text-emerald-700">04 审核发布</div>
+                <div data-editable="s4_c2_s4_d" class="text-[11px] text-slate-500">脚本审片与上线跟进</div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1 right-1 text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c2_s5_t" class="text-[11px] font-extrabold text-emerald-700">05 数据追踪</div>
+                <div data-editable="s4_c2_s5_d" class="text-[11px] text-slate-500">播放及互动表现记录</div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1 right-1 text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c2_s6_t" class="text-[11px] font-extrabold text-emerald-700">06 复盘沉淀</div>
+                <div data-editable="s4_c2_s6_d" class="text-[11px] text-slate-500">优质 KOL 筛选复投</div>
+              </div>
+            </div>
+            <button onclick="addDynamicItem('s4_c2_steps', 'step_badge')" class="edit-only-control mb-4 items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 cursor-pointer">
+              <i class="fa-solid fa-plus-circle"></i> 新增流程步骤
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <input id="url-input-sop-kol" type="url" placeholder="粘贴飞书文档链接 (https://...feishu.cn/...)" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 mb-2.5 focus:outline-none focus:border-emerald-500 focus:bg-white" />
+            <div class="flex items-center gap-2">
+              <button onclick="openPreviewDrawer('sop-kol')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i>
+                <span>预览文档内容</span>
+              </button>
+              <button onclick="openExternalUrl('sop-kol')" title="新窗口打开" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 资产卡片 3 -->
+        <div class="dynamic-item relative clean-card rounded-2xl p-6 flex flex-col justify-between">
+          <button onclick="removeDynamicItem(this)" title="删除该卡片" class="edit-only-control absolute top-3 right-3 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div>
+            <!-- 纯视觉预览图（无交互） -->
+            <div class="mb-4 rounded-xl overflow-hidden border border-slate-200/90 bg-indigo-50/40">
+              <img
+                src="https://placehold.co/640x240/E0E7FF/4338CA?text=Competitor+Hit+Creatives+Library"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x240/F1F5F9/334155?text=Competitor+Library+Preview';"
+                alt="海外竞品爆款素材拆解库预览图"
+                class="w-full h-28 object-cover block pointer-events-none select-none"
+              />
+            </div>
+            <div class="flex items-center justify-between mb-4 pr-6">
+              <span data-editable="s4_c3_tag" class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-extrabold">PLAYBOOK 03 · 竞品洞察</span>
+              <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm">
+                <i class="fa-solid fa-fire"></i>
+              </div>
+            </div>
+            <h3 data-editable="s4_c3_title" class="text-lg font-extrabold text-slate-900 mb-2">《海外竞品爆款素材拆解库》</h3>
+            <p data-editable="s4_c3_desc" class="text-xs text-slate-500 mb-4 leading-relaxed">
+              持续追踪中东与土耳其头部语音社交竞品广告创意，反哺自身脚本迭代。
+            </p>
+
+            <div id="s4_c3_blocks" class="space-y-2 mb-3">
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2.5">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1.5 right-1.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c3_m1_t" class="text-xs font-extrabold text-slate-800 pr-4">重点监控竞品矩阵</div>
+                <div data-editable="s4_c3_apps" class="flex flex-wrap gap-1.5 mt-1.5">
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700">Sugo</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700">Xena</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700">Bigo Live</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700">TopTop</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700">Yalla</span>
+                </div>
+              </div>
+              <div class="dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2.5">
+                <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1.5 right-1.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <div data-editable="s4_c3_m2_t" class="text-xs font-extrabold text-slate-800 pr-4">核心拆解维度</div>
+                <div data-editable="s4_c3_m2_d" class="text-[11px] text-slate-500 mt-0.5">前 3 秒黄金钩子 / 语音房互动痛点 / 本地化文化梗</div>
+              </div>
+            </div>
+            <button onclick="addDynamicItem('s4_c3_blocks', 'sub_module')" class="edit-only-control mb-4 items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700 cursor-pointer">
+              <i class="fa-solid fa-plus-circle"></i> 新增拆解维度
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <input id="url-input-comp-lib" type="url" placeholder="粘贴飞书多维表格/文档链接 (https://...)" class="w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 mb-2.5 focus:outline-none focus:border-indigo-500 focus:bg-white" />
+            <div class="flex items-center gap-2">
+              <button onclick="openPreviewDrawer('comp-lib')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i>
+                <span>预览素材库文档</span>
+              </button>
+              <button onclick="openExternalUrl('comp-lib')" title="新窗口打开" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 第 6 屏：反思精进与下阶段 OKR 规划 -->
+  <!-- ===================================================================== -->
+  <section id="slide-6" class="slide-sec min-h-screen py-20 flex flex-col justify-center bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="mb-8">
+        <span data-editable="s5_kicker" class="text-xs font-extrabold uppercase tracking-widest text-blue-600">06 · REFLECTION &amp; NEXT OKR</span>
+        <h2 data-editable="s5_title" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">复盘改进与转正后 OKR 规划</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="clean-card rounded-2xl p-6 bg-slate-50/70">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2 text-slate-800 font-extrabold text-sm">
+              <span class="w-6 h-6 rounded-md bg-amber-100 text-amber-700 flex items-center justify-center text-xs"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+              <span data-editable="s5_imp_head">现阶段反思与待提升方向</span>
+            </div>
+            <button onclick="addDynamicItem('s5_imp_list', 'imp_item')" class="edit-only-control items-center gap-1 px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-plus"></i> 新增改进项
+            </button>
+          </div>
+          <div id="s5_imp_list" class="space-y-3">
+            <div class="dynamic-item relative bg-white border border-slate-200 rounded-xl p-3.5 pr-8">
+              <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-2.5 right-2.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+              <div data-editable="s5_imp1_t" class="text-sm font-extrabold text-slate-900">1. 强化素材投放效果与过审率追踪</div>
+              <div data-editable="s5_imp1_d" class="text-xs text-slate-500 mt-0.5">从关注“交付数量”进一步向“过审率、CTR 与实际转化表现”延伸</div>
+            </div>
+            <div class="dynamic-item relative bg-white border border-slate-200 rounded-xl p-3.5 pr-8">
+              <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-2.5 right-2.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+              <div data-editable="s5_imp2_t" class="text-sm font-extrabold text-slate-900">2. 持续打磨 AI 提示词与素材生成稳定性</div>
+              <div data-editable="s5_imp2_d" class="text-xs text-slate-500 mt-0.5">沉淀标准化 Prompt 模板，减少废片率与人工二次微调耗时</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="clean-card rounded-2xl p-6 bg-blue-50/30 border-blue-200/80">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2 text-blue-900 font-extrabold text-sm">
+              <span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-rocket"></i></span>
+              <span data-editable="s5_shift_head">转正后核心角色转变</span>
+            </div>
+            <button onclick="addDynamicItem('s5_shift_list', 'shift_item')" class="edit-only-control items-center gap-1 px-2 py-1 rounded-lg bg-white border border-blue-200 hover:bg-blue-50 text-blue-700 text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-plus"></i> 新增转变项
+            </button>
+          </div>
+          <div id="s5_shift_list" class="space-y-2.5">
+            <div class="dynamic-item relative bg-white border border-blue-100 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+              <span data-editable="s5_shift1_from" class="text-slate-500">① 单纯数量交付</span>
+              <i class="fa-solid fa-arrow-right text-blue-600 shrink-0"></i>
+              <span data-editable="s5_shift1_to" class="text-blue-700 font-extrabold">质量与投放效果并重</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer ml-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="dynamic-item relative bg-white border border-blue-100 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+              <span data-editable="s5_shift2_from" class="text-slate-500">② 传统人工剪辑</span>
+              <i class="fa-solid fa-arrow-right text-blue-600 shrink-0"></i>
+              <span data-editable="s5_shift2_to" class="text-blue-700 font-extrabold">AI 辅助规模化生产</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer ml-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="dynamic-item relative bg-white border border-blue-100 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+              <span data-editable="s5_shift3_from" class="text-slate-500">③ 单次分散执行</span>
+              <i class="fa-solid fa-arrow-right text-blue-600 shrink-0"></i>
+              <span data-editable="s5_shift3_to" class="text-blue-700 font-extrabold">系统工具 + SOP 体系赋能</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer ml-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-3">
+        <span data-editable="s5_okr_label" class="text-xs font-bold uppercase tracking-wider text-slate-400">下一阶段 OKR 目标拆解</span>
+        <button onclick="addDynamicItem('s5_okr_grid', 'okr_card')" class="edit-only-control items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer">
+          <i class="fa-solid fa-plus"></i> 新增 OKR 目标
+        </button>
+      </div>
+      <div id="s5_okr_grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+        <div class="dynamic-item relative clean-card rounded-2xl p-5">
+          <button onclick="removeDynamicItem(this)" title="删除该 OKR" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <span data-editable="s5_o1_tag" class="px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-extrabold">O1 · 素材质效双升</span>
+          <h3 data-editable="s5_o1_t" class="text-base font-extrabold text-slate-900 mt-2 mb-3 pr-5">提升多产品素材质量与复用率</h3>
+          <ul id="s5_o1_krs" class="space-y-2 text-xs text-slate-600 font-medium">
+            <li class="dynamic-item flex items-start justify-between gap-1">
+              <span data-editable="s5_o1_kr1"><strong class="text-slate-900">KR1：</strong>持续承接 4 款产品及多市场素材需求</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+            <li class="dynamic-item flex items-start justify-between gap-1">
+              <span data-editable="s5_o1_kr2"><strong class="text-slate-900">KR2：</strong>建立素材过审与投放反馈记录，迭代爆款方向</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+          </ul>
+          <button onclick="addDynamicItem('s5_o1_krs', 'kr_item')" class="edit-only-control mt-2.5 items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 cursor-pointer">
+            <i class="fa-solid fa-plus-circle"></i> 新增 KR
+          </button>
+        </div>
+
+        <div class="dynamic-item relative clean-card rounded-2xl p-5">
+          <button onclick="removeDynamicItem(this)" title="删除该 OKR" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <span data-editable="s5_o2_tag" class="px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-extrabold">O2 · AI 与系统深化</span>
+          <h3 data-editable="s5_o2_t" class="text-base font-extrabold text-slate-900 mt-2 mb-3 pr-5">完善 AIGC 生产与素材管理系统</h3>
+          <ul id="s5_o2_krs" class="space-y-2 text-xs text-slate-600 font-medium">
+            <li class="dynamic-item flex items-start justify-between gap-1">
+              <span data-editable="s5_o2_kr1"><strong class="text-slate-900">KR1：</strong>迭代《AI 数字人 SOP》，沉淀标准提示词与模板库</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+            <li class="dynamic-item flex items-start justify-between gap-1">
+              <span data-editable="s5_o2_kr2"><strong class="text-slate-900">KR2：</strong>上线自研网站「采买批次-中介合同档案」关联功能</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+          </ul>
+          <button onclick="addDynamicItem('s5_o2_krs', 'kr_item')" class="edit-only-control mt-2.5 items-center gap-1 text-[11px] font-bold text-emerald-600 hover:text-emerald-700 cursor-pointer">
+            <i class="fa-solid fa-plus-circle"></i> 新增 KR
+          </button>
+        </div>
+
+        <div class="dynamic-item relative clean-card rounded-2xl p-5">
+          <button onclick="removeDynamicItem(this)" title="删除该 OKR" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <span data-editable="s5_o3_tag" class="px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-extrabold">O3 · KOL 推广闭环</span>
+          <h3 data-editable="s5_o3_t" class="text-base font-extrabold text-slate-900 mt-2 mb-3 pr-5">深化海外达人资源库与复盘机制</h3>
+          <ul id="s5_o3_krs" class="space-y-2 text-xs text-slate-600 font-medium">
+            <li class="dynamic-item flex items-start justify-between gap-1">
+              <span data-editable="s5_o3_kr1"><strong class="text-slate-900">KR1：</strong>完善 AR/TR 市场 KOL 梯度报价与合作档案</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+            <li class="dynamic-item flex items-start justify-between gap-1">
+              <span data-editable="s5_o3_kr2"><strong class="text-slate-900">KR2：</strong>落地发布数据追踪与高 ROI 达人复投规范</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+          </ul>
+          <button onclick="addDynamicItem('s5_o3_krs', 'kr_item')" class="edit-only-control mt-2.5 items-center gap-1 text-[11px] font-bold text-indigo-600 hover:text-indigo-700 cursor-pointer">
+            <i class="fa-solid fa-plus-circle"></i> 新增 KR
+          </button>
+        </div>
+      </div>
+
+      <div class="clean-card rounded-2xl px-6 py-4 bg-slate-900 text-white border-0 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span data-editable="s5_closing" class="text-sm font-bold text-slate-100">感谢各位领导与团队伙伴的指导支持，期待转正后持续创造更大增长价值！</span>
+        </div>
+        <button onclick="goToSlide(0)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-extrabold transition cursor-pointer shrink-0">
+          <i class="fa-solid fa-arrow-up mr-1.5"></i><span data-editable="s5_btn_home">回到首页</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 侧边滑出抽屉：在线网站 / 飞书文档分屏预览 Modal -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="closePreviewDrawer()" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs transition-opacity"></div>
+  <aside id="preview-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-4xl bg-white shadow-2xl border-l border-slate-200 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+      <div class="min-w-0">
+        <h3 id="drawer-title" class="text-base font-extrabold text-slate-900 truncate">资产在线预览</h3>
+        <p id="drawer-url-badge" class="text-xs font-mono text-slate-500 truncate mt-0.5">https://...</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="drawer-external-btn" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-up-right-from-square"></i>
+          <span>新窗口打开</span>
+        </a>
+        <button onclick="closePreviewDrawer()" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 relative bg-slate-100 overflow-hidden">
+      <iframe id="drawer-iframe" src="about:blank" class="w-full h-full border-0 bg-white"></iframe>
+      <div id="drawer-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-white">
+        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-file-lines"></i>
+        </div>
+        <h4 class="text-lg font-extrabold text-slate-900 mb-2">暂未粘贴外部文档链接</h4>
+        <p id="drawer-fallback-summary" class="text-sm text-slate-600 max-w-md leading-relaxed mb-6">
+          当前展示该模块的核心沉淀摘要。你可以在对应卡片底部的输入框中粘贴飞书文档或自研网站 URL，即可在此处直接预览。
+        </p>
+        <button onclick="closePreviewDrawer()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
+          返回粘贴链接
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 核心交互脚本 -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY_TEXT = 'charli_probation_review_texts_v5';
+    const STORAGE_KEY_URLS = 'charli_probation_review_urls_v5';
+    const STORAGE_KEY_DYNAMIC = 'charli_probation_review_dynamic_v5';
+
+    const ASSET_META = {
+      'asset-sys': {
+        title: 'KOL 原始素材与二剪资产管理系统',
+        inputId: 'url-input-asset-sys',
+        summary: 'Vibe Coding 自研内部系统，支持 KOL 原始素材归档、个人二剪版本溯源，后期将对接采买批次与中介合同自动生成中介档案。'
+      },
+      'sop-ai': {
+        title: '《AI 数字人素材生产 SOP》',
+        inputId: 'url-input-sop-ai',
+        summary: '包含首帧人物二创、成品视频智能参考替换、视频底片去水印预处理三大标准化模块。'
+      },
+      'sop-kol': {
+        title: '《KOL 合作推广全流程 SOP》',
+        inputId: 'url-input-sop-kol',
+        summary: '覆盖资源筛选、报价评估、需求确认、审核发布、数据追踪及复盘沉淀全链路规范。'
+      },
+      'comp-lib': {
+        title: '《海外竞品爆款素材拆解库》',
+        inputId: 'url-input-comp-lib',
+        summary: '持续追踪 Sugo、Xena、Bigo Live、TopTop、Yalla 等头部竞品在 AR/TR 市场的爆款创意钩子与痛点表达。'
+      }
+    };
+
+    let isEditMode = false;
+
+    function applyEditStateToElement(el) {
+      if (!el) return;
+      if (isEditMode) {
+        el.setAttribute('contenteditable', 'true');
+      } else {
+        el.removeAttribute('contenteditable');
+      }
+    }
+
+    function saveDynamicContainers() {
+      const dynamicMap = {};
+      document.querySelectorAll('[id]').forEach(container => {
+        if (container.querySelector('.dynamic-item')) {
+          const clone = container.cloneNode(true);
+          clone.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+          dynamicMap[container.id] = clone.innerHTML;
+        }
+      });
+      localStorage.setItem(STORAGE_KEY_DYNAMIC, JSON.stringify(dynamicMap));
+    }
+
+    function loadSavedState() {
+      try {
+        const savedDynamic = JSON.parse(localStorage.getItem(STORAGE_KEY_DYNAMIC) || '{}');
+        Object.keys(savedDynamic).forEach(cid => {
+          const container = document.getElementById(cid);
+          if (container) {
+            container.innerHTML = savedDynamic[cid];
+          }
+        });
+
+        const savedTexts = JSON.parse(localStorage.getItem(STORAGE_KEY_TEXT) || '{}');
+        document.querySelectorAll('[data-editable]').forEach(el => {
+          const key = el.getAttribute('data-editable');
+          if (savedTexts[key] !== undefined) {
+            el.innerHTML = savedTexts[key];
+          }
+        });
+
+        const savedUrls = JSON.parse(localStorage.getItem(STORAGE_KEY_URLS) || '{}');
+        Object.keys(ASSET_META).forEach(k => {
+          const inp = document.getElementById(ASSET_META[k].inputId);
+          if (inp && savedUrls[k]) {
+            inp.value = savedUrls[k];
+          }
+        });
+      } catch (e) {
+        console.warn('读取本地存储失败:', e);
+      }
+    }
+
+    function saveTextsToStorage() {
+      const data = {};
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        const key = el.getAttribute('data-editable');
+        data[key] = el.innerHTML;
+      });
+      localStorage.setItem(STORAGE_KEY_TEXT, JSON.stringify(data));
+      saveDynamicContainers();
+    }
+
+    function saveUrlsToStorage() {
+      const data = {};
+      Object.keys(ASSET_META).forEach(k => {
+        const inp = document.getElementById(ASSET_META[k].inputId);
+        if (inp) data[k] = inp.value.trim();
+      });
+      localStorage.setItem(STORAGE_KEY_URLS, JSON.stringify(data));
+    }
+
+    function addDynamicItem(containerId, type, accent) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const uid = 'dyn_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      const div = document.createElement(container.tagName === 'UL' ? 'li' : 'div');
+      div.className = 'dynamic-item';
+
+      if (type === 'layer') {
+        div.className = 'dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-xl p-4';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" title="删除该项" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center justify-between mb-1 pr-6">
+            <span data-editable="${uid}_tag" class="text-xs font-extrabold text-blue-600">04 · 新增层级</span>
+            <i class="fa-solid fa-star text-blue-400 text-sm"></i>
+          </div>
+          <div data-editable="${uid}_t" class="text-base font-extrabold text-slate-900">点击编辑层级标题</div>
+          <div data-editable="${uid}_d" class="text-xs text-slate-500 mt-0.5">点击编辑补充说明</div>
+        `;
+      } else if (type === 'kpi') {
+        div.className = 'dynamic-item relative clean-card rounded-2xl p-5 sm:p-6';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" title="删除该指标" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center justify-between mb-3 pr-5">
+            <span data-editable="${uid}_t" class="text-xs font-bold text-slate-400">新增核心指标</span>
+            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-simple"></i></span>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span data-editable="${uid}_n" class="text-3xl sm:text-4xl font-black text-blue-600 tracking-tight">100%</span>
+            <span data-editable="${uid}_u" class="text-sm font-bold text-slate-500">达标</span>
+          </div>
+          <p data-editable="${uid}_s" class="text-xs font-medium text-slate-500 mt-2">点击补充数据说明</p>
+        `;
+      } else if (type === 'bullet') {
+        const iconColor = accent === 'emerald' ? 'text-emerald-600' : 'text-blue-600';
+        div.className = 'dynamic-item flex items-start justify-between gap-2';
+        div.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-check ${iconColor} mt-1 text-xs"></i>
+            <span data-editable="${uid}_b">点击编辑新增阶段要点内容</span>
+          </div>
+          <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        `;
+      } else if (type === 'sys_feature') {
+        div.className = 'dynamic-item relative p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" title="删除该模块" class="edit-only-control absolute top-2 right-2 w-6 h-6 rounded-md bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
+            <i class="fa-solid fa-sparkles"></i>
+          </div>
+          <div class="flex-1 pr-5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 data-editable="${uid}_t" class="text-sm font-extrabold text-slate-900">新系统功能模块</h4>
+              <span data-editable="${uid}_tag" class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 text-[11px] font-bold">推进中</span>
+            </div>
+            <p data-editable="${uid}_d" class="text-xs text-slate-600 mt-1">点击编辑该模块的功能说明与业务价值</p>
+          </div>
+        `;
+      } else if (type === 'sub_module') {
+        div.className = 'dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2.5';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1.5 right-1.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+          <div data-editable="${uid}_t" class="text-xs font-extrabold text-slate-800 pr-4">新增模块标题</div>
+          <div data-editable="${uid}_d" class="text-[11px] text-slate-500 mt-0.5">点击编辑模块核心做法</div>
+        `;
+      } else if (type === 'step_badge') {
+        div.className = 'dynamic-item relative bg-slate-50 border border-slate-200/80 rounded-lg p-2';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-1 right-1 text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+          <div data-editable="${uid}_t" class="text-[11px] font-extrabold text-emerald-700">新步骤</div>
+          <div data-editable="${uid}_d" class="text-[11px] text-slate-500">点击编辑步骤说明</div>
+        `;
+      } else if (type === 'asset_card') {
+        div.className = 'dynamic-item relative clean-card rounded-2xl p-6 flex flex-col justify-between';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" title="删除该卡片" class="edit-only-control absolute top-3 right-3 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div>
+            <div class="flex items-center justify-between mb-4 pr-6">
+              <span data-editable="${uid}_tag" class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-extrabold">新增资产</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-file-lines"></i></div>
+            </div>
+            <h3 data-editable="${uid}_t" class="text-lg font-extrabold text-slate-900 mb-2">《新增沉淀文档 / 素材库》</h3>
+            <p data-editable="${uid}_d" class="text-xs text-slate-500 mb-4 leading-relaxed">点击编辑资产说明，下方可直接粘贴外部链接并在新标签页打开。</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <input type="url" placeholder="粘贴文档或素材库链接 (https://...)" class="custom-asset-url w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 mb-2.5 focus:outline-none focus:border-blue-500 focus:bg-white" />
+            <button onclick="openCustomCardLink(this)" class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>打开链接</span>
+            </button>
+          </div>
+        `;
+      } else if (type === 'imp_item') {
+        div.className = 'dynamic-item relative bg-white border border-slate-200 rounded-xl p-3.5 pr-8';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" class="edit-only-control absolute top-2.5 right-2.5 text-slate-400 hover:text-rose-600 text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div data-editable="${uid}_t" class="text-sm font-extrabold text-slate-900">新增反思与改进方向</div>
+          <div data-editable="${uid}_d" class="text-xs text-slate-500 mt-0.5">点击编辑具体改进举措</div>
+        `;
+      } else if (type === 'shift_item') {
+        div.className = 'dynamic-item relative bg-white border border-blue-100 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold';
+        div.innerHTML = `
+          <span data-editable="${uid}_f" class="text-slate-500">旧模式</span>
+          <i class="fa-solid fa-arrow-right text-blue-600 shrink-0"></i>
+          <span data-editable="${uid}_t" class="text-blue-700 font-extrabold">新目标模式</span>
+          <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-xs cursor-pointer ml-1"><i class="fa-solid fa-xmark"></i></button>
+        `;
+      } else if (type === 'okr_card') {
+        div.className = 'dynamic-item relative clean-card rounded-2xl p-5';
+        div.innerHTML = `
+          <button onclick="removeDynamicItem(this)" title="删除该 OKR" class="edit-only-control absolute top-2.5 right-2.5 w-6 h-6 rounded-md bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <span data-editable="${uid}_tag" class="px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-extrabold">O4 · 新增目标</span>
+          <h3 data-editable="${uid}_t" class="text-base font-extrabold text-slate-900 mt-2 mb-3 pr-5">点击编辑阶段目标</h3>
+          <ul id="${uid}_krs" class="space-y-2 text-xs text-slate-600 font-medium">
+            <li class="dynamic-item flex items-start justify-between gap-1">
+              <span data-editable="${uid}_kr1"><strong class="text-slate-900">KR1：</strong>点击编辑关键结果</span>
+              <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </li>
+          </ul>
+          <button onclick="addDynamicItem('${uid}_krs', 'kr_item')" class="edit-only-control mt-2.5 items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 cursor-pointer">
+            <i class="fa-solid fa-plus-circle"></i> 新增 KR
+          </button>
+        `;
+      } else if (type === 'kr_item') {
+        div.className = 'dynamic-item flex items-start justify-between gap-1';
+        div.innerHTML = `
+          <span data-editable="${uid}_kr"><strong class="text-slate-900">KR：</strong>点击编辑关键结果</span>
+          <button onclick="removeDynamicItem(this)" class="edit-only-control text-slate-400 hover:text-rose-600 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        `;
+      }
+
+      container.appendChild(div);
+      div.querySelectorAll('[data-editable]').forEach(el => applyEditStateToElement(el));
+      saveTextsToStorage();
+      showToast('已新增条目，点击文字即可编辑');
+    }
+
+    function openCustomCardLink(btn) {
+      const inp = btn.parentElement.querySelector('input');
+      const u = inp ? inp.value.trim() : '';
+      if (u) {
+        window.open(u, '_blank', 'noopener');
+      } else {
+        showToast('请先输入链接地址');
+      }
+    }
+
+    function removeDynamicItem(btn) {
+      const item = btn.closest('.dynamic-item');
+      if (item) {
+        item.remove();
+        saveTextsToStorage();
+        showToast('已删除该条目');
+      }
+    }
+
+    Object.keys(ASSET_META).forEach(k => {
+      const inp = document.getElementById(ASSET_META[k].inputId);
+      if (inp) {
+        inp.addEventListener('input', saveUrlsToStorage);
+      }
+    });
+
+    const btnEditMode = document.getElementById('btn-edit-mode');
+    const editBtnText = document.getElementById('edit-btn-text');
+    const editBanner = document.getElementById('edit-banner');
+
+    btnEditMode.addEventListener('click', () => {
+      isEditMode = !isEditMode;
+      const editables = document.querySelectorAll('[data-editable]');
+
+      if (isEditMode) {
+        document.body.classList.add('edit-mode');
+        btnEditMode.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+        btnEditMode.classList.add('bg-blue-50', 'text-blue-700', 'border-blue-300');
+        editBtnText.textContent = '完成编辑';
+        editBanner.classList.remove('hidden');
+        editables.forEach(el => applyEditStateToElement(el));
+        showToast('已进入细粒度编辑模式，可修改或新增各板块条目');
+      } else {
+        document.body.classList.remove('edit-mode');
+        btnEditMode.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+        btnEditMode.classList.remove('bg-blue-50', 'text-blue-700', 'border-blue-300');
+        editBtnText.textContent = '编辑模式';
+        editBanner.classList.add('hidden');
+        editables.forEach(el => applyEditStateToElement(el));
+        saveTextsToStorage();
+        showToast('内容与新增项已保存');
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.hasAttribute('data-editable')) {
+        saveTextsToStorage();
+      }
+    });
+
+    document.getElementById('btn-export-html').addEventListener('click', () => {
+      const wasEditing = isEditMode;
+      if (wasEditing) btnEditMode.click();
+
+      document.querySelectorAll('input').forEach(inp => {
+        inp.setAttribute('value', inp.value);
+      });
+
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'probation_review_charli_edited.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (wasEditing) btnEditMode.click();
+      showToast('已导出独立 HTML 文件，可直接部署或分享');
+    });
+
+    document.getElementById('btn-reset-data').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY_TEXT);
+      localStorage.removeItem(STORAGE_KEY_URLS);
+      localStorage.removeItem(STORAGE_KEY_DYNAMIC);
+      location.reload();
+    });
+
+    function openPreviewDrawer(assetKey) {
+      const meta = ASSET_META[assetKey];
+      if (!meta) return;
+      const inp = document.getElementById(meta.inputId);
+      const url = inp ? inp.value.trim() : '';
+
+      const drawer = document.getElementById('preview-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const titleEl = document.getElementById('drawer-title');
+      const urlBadge = document.getElementById('drawer-url-badge');
+      const iframe = document.getElementById('drawer-iframe');
+      const fallback = document.getElementById('drawer-fallback');
+      const fallbackSummary = document.getElementById('drawer-fallback-summary');
+      const extBtn = document.getElementById('drawer-external-btn');
+
+      if (titleEl) titleEl.textContent = meta.title;
+      if (urlBadge) urlBadge.textContent = url || '未填写外部链接（展示本地摘要预览）';
+      if (fallbackSummary) fallbackSummary.textContent = meta.summary;
+
+      if (url) {
+        if (extBtn) {
+          extBtn.href = url;
+          extBtn.classList.remove('hidden');
+        }
+        if (iframe) {
+          iframe.src = url;
+          iframe.classList.remove('hidden');
+        }
+        if (fallback) fallback.classList.add('hidden');
+      } else {
+        if (extBtn) extBtn.classList.add('hidden');
+        if (iframe) {
+          iframe.src = 'about:blank';
+          iframe.classList.add('hidden');
+        }
+        if (fallback) fallback.classList.remove('hidden');
+      }
+
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (drawer) drawer.classList.remove('translate-x-full');
+    }
+
+    function closePreviewDrawer() {
+      const drawer = document.getElementById('preview-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const iframe = document.getElementById('drawer-iframe');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+      if (iframe) iframe.src = 'about:blank';
+    }
+
+    function openExternalUrl(assetKey) {
+      const meta = ASSET_META[assetKey];
+      if (!meta) return;
+      const inp = document.getElementById(meta.inputId);
+      const url = inp ? inp.value.trim() : '';
+      if (url) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        showToast('请先在输入框中粘贴链接地址');
+      }
+    }
+
+    let currentSlideIdx = 0;
+    let isPptMode = false;
+    const slides = Array.from(document.querySelectorAll('.slide-sec'));
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    const pptPager = document.getElementById('ppt-pager');
+    const pageIndicator = document.getElementById('page-indicator');
+    const pptFloatingBar = document.getElementById('ppt-floating-bar');
+    const pptFloatIndicator = document.getElementById('ppt-float-indicator');
+    const btnPptMode = document.getElementById('btn-ppt-mode');
+    const pptBtnText = document.getElementById('ppt-btn-text');
+
+    function updateNavState(idx) {
+      currentSlideIdx = idx;
+      const label = (idx + 1) + '/' + slides.length;
+      if (pageIndicator) {
+        pageIndicator.textContent = label;
+      }
+      if (pptFloatIndicator) {
+        pptFloatIndicator.textContent = label;
+      }
+      navPills.forEach((pill, i) => {
+        if (i === idx) {
+          pill.classList.add('bg-white', 'text-blue-600', 'shadow-sm', 'font-bold');
+          pill.classList.remove('text-slate-600', 'font-semibold');
+        } else {
+          pill.classList.remove('bg-white', 'text-blue-600', 'shadow-sm', 'font-bold');
+          pill.classList.add('text-slate-600', 'font-semibold');
+        }
+      });
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      updateNavState(idx);
+      if (isPptMode) {
+        slides.forEach((s, i) => {
+          const active = i === idx;
+          s.classList.toggle('active-slide', active);
+          if (active) {
+            s.scrollTop = 0;
+            s.querySelectorAll('.ppt-anim').forEach(el => {
+              el.style.animation = 'none';
+              void el.offsetHeight;
+              el.style.animation = '';
+              el.classList.add('is-visible');
+            });
+          }
+        });
+      } else {
+        slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    navPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const idx = parseInt(pill.getAttribute('data-idx'), 10);
+        goToSlide(idx);
+      });
+    });
+
+    function togglePptMode(forceState) {
+      isPptMode = typeof forceState === 'boolean' ? forceState : !isPptMode;
+      if (isPptMode) {
+        document.body.classList.add('ppt-mode');
+        if (pptPager) {
+          pptPager.classList.remove('hidden');
+          pptPager.classList.add('flex');
+        }
+        if (pptFloatingBar) {
+          pptFloatingBar.classList.remove('hidden');
+          pptFloatingBar.classList.add('flex');
+        }
+        if (pptBtnText) pptBtnText.textContent = '退出演讲';
+        goToSlide(currentSlideIdx);
+        showToast('已进入演讲模式（顶部导航已隐藏，按 ← / → 或 Esc 操作）');
+      } else {
+        document.body.classList.remove('ppt-mode');
+        if (pptPager) {
+          pptPager.classList.add('hidden');
+          pptPager.classList.remove('flex');
+        }
+        if (pptFloatingBar) {
+          pptFloatingBar.classList.add('hidden');
+          pptFloatingBar.classList.remove('flex');
+        }
+        if (pptBtnText) pptBtnText.textContent = '演讲模式';
+        slides.forEach(s => s.classList.remove('active-slide'));
+        slides[currentSlideIdx].scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }
+
+    if (btnPptMode) {
+      btnPptMode.addEventListener('click', () => togglePptMode());
+    }
+
+    const pptFloatPrev = document.getElementById('ppt-float-prev');
+    const pptFloatNext = document.getElementById('ppt-float-next');
+    const pptFloatExit = document.getElementById('ppt-float-exit');
+    if (pptFloatPrev) pptFloatPrev.addEventListener('click', () => goToSlide(currentSlideIdx - 1));
+    if (pptFloatNext) pptFloatNext.addEventListener('click', () => goToSlide(currentSlideIdx + 1));
+    if (pptFloatExit) pptFloatExit.addEventListener('click', () => togglePptMode(false));
+
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    if (btnPrev) btnPrev.addEventListener('click', () => goToSlide(currentSlideIdx - 1));
+    if (btnNext) btnNext.addEventListener('click', () => goToSlide(currentSlideIdx + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!isPptMode) return;
+      if (e.target && (e.target.isContentEditable || e.target.tagName === 'INPUT')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(currentSlideIdx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlideIdx - 1);
+      } else if (e.key === 'Escape') {
+        togglePptMode(false);
+      }
+    });
+
+    function initScrollAnimations() {
+      const animTargets = [];
+      slides.forEach(sec => {
+        const blocks = Array.from(sec.querySelectorAll('.clean-card, .max-w-4xl, .flex.flex-col.sm\\:flex-row, .grid'));
+        blocks.forEach((el, idx) => {
+          el.classList.add('ppt-anim');
+          const delayStep = (idx % 3) + 1;
+          el.classList.add('ppt-delay-' + delayStep);
+          animTargets.push(el);
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, { threshold: 0.12 });
+        animTargets.forEach(t => observer.observe(t));
+      } else {
+        animTargets.forEach(t => t.classList.add('is-visible'));
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (isPptMode) return;
+      const scrollPos = window.scrollY + window.innerHeight * 0.35;
+      slides.forEach((sec, idx) => {
+        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+          updateNavState(idx);
+        }
+      });
+    }, { passive: true });
+
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
+      Chart.defaults.color = '#64748B';
+
+      const ctx1 = document.getElementById('chartMonthlyTrend');
+      if (ctx1) {
+        new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: ['7月 (冷启动)', '8月 (放量)', '9月 (迭代)', '10月 (峰值)', '11月(至9日)'],
+            datasets: [
+              {
+                type: 'line',
+                label: '累计产出总量',
+                data: [150, 790, 1125, 2015, 2150],
+                borderColor: '#10B981',
+                backgroundColor: '#10B981',
+                borderWidth: 2.5,
+                tension: 0.35,
+                pointRadius: 4,
+                yAxisID: 'y1'
+              },
+              {
+                type: 'bar',
+                label: '单月产出条数',
+                data: [150, 640, 335, 890, 135],
+                backgroundColor: 'rgba(37, 99, 235, 0.85)',
+                borderRadius: 6,
+                barPercentage: 0.48,
+                yAxisID: 'y'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: 'bold' } } }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+              y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } },
+              y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      const ctx2 = document.getElementById('chartProductDoughnut');
+      if (ctx2) {
+        new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: ['Higo (1,185条)', 'HaBi (485条)', 'Funup (410条)', 'Nivi (70条)'],
+            datasets: [{
+              data: [1185, 485, 410, 70],
+              backgroundColor: ['#2563EB', '#10B981', '#6366F1', '#F59E0B'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: { position: 'right', labels: { boxWidth: 12, padding: 14, font: { size: 11, weight: 'bold' } } }
+            }
+          }
+        });
+      }
+
+      const ctx3 = document.getElementById('chartFormatStacked');
+      if (ctx3) {
+        new Chart(ctx3, {
+          type: 'bar',
+          data: {
+            labels: ['7月', '8月', '9月', '10月', '11月(至9日)'],
+            datasets: [
+              {
+                label: '视频素材 (1,730条)',
+                data: [150, 580, 235, 670, 95],
+                backgroundColor: '#2563EB',
+                borderRadius: 4,
+                barPercentage: 0.5
+              },
+              {
+                label: '图片素材 (420条)',
+                data: [0, 60, 100, 220, 40],
+                backgroundColor: '#10B981',
+                borderRadius: 4,
+                barPercentage: 0.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: 'bold' } } }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+              y: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      const ctx4 = document.getElementById('chartRegionBar');
+      if (ctx4) {
+        new Chart(ctx4, {
+          type: 'bar',
+          data: {
+            labels: ['AR 阿拉伯/中东市场 (87.7%)', 'TR 土耳其市场 (12.3%)'],
+            datasets: [{
+              label: '累计产出条数',
+              data: [1885, 265],
+              backgroundColor: ['#2563EB', '#F59E0B'],
+              borderRadius: 8,
+              barPercentage: 0.45
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              x: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 12, weight: 'bold' } } }
+            }
+          }
+        });
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      let toast = document.getElementById('global-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'global-toast';
+        toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-lg transition-opacity duration-200 pointer-events-none';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2400);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      initCharts();
+      initScrollAnimations();
+      updateNavState(0);
+    });
+  </script>
+  <!-- 本地选图替换预览图工具 -->
+<input id="local-img-picker" type="file" accept="image/*" style="display:none;" />
+<script>
+  (function () {
+    const picker = document.getElementById('local-img-picker');
+    if (!picker) return;
+
+    let activeImg = null;
+
+    function bindImagePickers() {
+      document.querySelectorAll('section img').forEach((img) => {
+        if (img.dataset.pickerBound === '1') return;
+        img.dataset.pickerBound = '1';
+
+        img.style.pointerEvents = 'auto';
+        img.style.cursor = 'pointer';
+        img.title = '点击替换该预览图';
+
+        img.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          activeImg = img;
+          picker.value = '';
+          picker.click();
+        });
+      });
+    }
+
+    picker.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activeImg) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        activeImg.src = reader.result;
+        if (typeof showToast === 'function') {
+          showToast('预览图已替换为：' + file.name);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindImagePickers);
+    } else {
+      bindImagePickers();
+    }
+  })();
+</script>
+</body>
+</html>
